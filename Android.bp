@@ -6,3 +6,12 @@
 
 soong_namespace {
 }
+
+prebuilt_etc {
+    name: "alioth-miuicamera-privapp-permissions",
+    src: "configs/privapp-permissions-miuicamera.xml",
+    filename_from_src: true,
+    relative_install_path: "permissions",
+    // Products shipping MiuiCamera should omit the platform camera apps.
+    overrides: ["Aperture", "Camera2"],
+}
